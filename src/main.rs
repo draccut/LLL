@@ -2,6 +2,7 @@ mod data_segment;
 mod c_bindings;
 mod colorama;
 mod kommulierte_metadaten;
+mod version_includer;
 
 use data_segment::flags;
 

@@ -14,8 +14,10 @@ use crate::colorama::{
 };
 
 use crate::data_segment::{
-    ERRR, FILE_SYSTEM_MAX_PATH, LLL_CLI_HELP_MESSAGE, NR_OF_SUPPORTET_LANG, TYPES,
+    ERRR, FILE_SYSTEM_MAX_PATH, NR_OF_SUPPORTET_LANG, TYPES,
 };
+
+use crate::version_includer::lll_print_cli_help_message;
 
 pub fn path_buf_capped(base: &str) -> Option<PathBuf> {
     if base.len() > FILE_SYSTEM_MAX_PATH {
@@ -480,9 +482,8 @@ pub fn main_ls_impl() -> i32 {
 }
 
 pub fn print_help() -> i32 {
-    print!("{}", LLL_CLI_HELP_MESSAGE);
-    println!("FILE_SYSTEM_MAX_PATH : {}", FILE_SYSTEM_MAX_PATH);
-    0
+    lll_print_cli_help_message();
+    return 0;
 }
 
 

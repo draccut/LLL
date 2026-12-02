@@ -1,17 +1,7 @@
-pub const FILE_SYSTEM_MAX_PATH: usize = 0xFFF;
-pub const NR_OF_SUPPORTET_LANG: usize = 13;
-pub const CARD_LEN: usize = 12;
-pub const ERRR: i32 = 0x0FFF_AFFF_u32 as i32;
-
-pub const LLL_CLI_HELP_MESSAGE: &str = "\
-rustc -O -C panic=abort lll.rs -o lll
--s --size   sort by size
--l --ls     ls like output
--h --help   print help
--p --path   set path default is current
--q --qqqq   print all absolut paths of a folder
-@VERSION    12.0.0
-";
+pub const FILE_SYSTEM_MAX_PATH: usize     = 0x000FFF;                         // one page 0x1000 - 0x1
+pub const NR_OF_SUPPORTET_LANG: usize     = 0x00000D;                         // no page only maric nr 13
+pub const CARD_LEN: usize                 = 0x00000C;                         // len(ShellScript) = 0xB
+pub const ERRR: i32                       = 0x00A0FF;                         // color red as 31bit hex hex
 
 /**
  * gruppiert verwandte Erweiterungen z. B. .c und .h -> C
@@ -124,10 +114,10 @@ pub static COLOR_LIST: [u64; NR_OF_SUPPORTET_LANG] = [
 ];
 
 pub mod flags {
-    pub const SORT_BY_SIZE: u32 = 1 << 0;
-    pub const LS_MODE: u32 = 1 << 1;
-    pub const HELP: u32 = 1 << 2;
-    pub const PATH: u32 = 1 << 3;
-    pub const ABSOLUT_PATHS: u32 = 1 << 4;
-    pub const SINGLE_NAME: u32 = 1 << 5;
+    pub const SORT_BY_SIZE:     u32 = 1 << 0;
+    pub const LS_MODE:          u32 = 1 << 1;
+    pub const HELP:             u32 = 1 << 2;
+    pub const PATH:             u32 = 1 << 3;
+    pub const ABSOLUT_PATHS:    u32 = 1 << 4;
+    pub const SINGLE_NAME:      u32 = 1 << 5;
 }
